@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="BoxMesh" path="res://examples/lamp.tres" id="1_nymwq"]
+
+[sub_resource type="Environment" id="Environment_kdu4o"]
+background_mode = 1
+background_color = Color(0.08235294, 0.15686275, 0.22352941, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6509804, 0.8039216, 0.90588236, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3nxl"]
+albedo_color = Color(0.5803922, 0.7411765, 0.7254902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qucvj"]
+material = SubResource("StandardMaterial3D_c3nxl")
+size = Vector3(58, 2, 10)
+
+[node name="Posts" type="Node3D" unique_id=2078333525]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+metadata/smart_provider = "res://examples/posts.gd"
+metadata/_smart_regeneration_state = {
+"base": {
+"post_00": {
+"fields": {
+"position": Vector3(-25, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_00",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_01": {
+"fields": {
+"position": Vector3(-20, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_01",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_02": {
+"fields": {
+"position": Vector3(-15, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_02",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_03": {
+"fields": {
+"position": Vector3(-10, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_03",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_04": {
+"fields": {
+"position": Vector3(-5, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_04",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_05": {
+"fields": {
+"position": Vector3(0, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_05",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_06": {
+"fields": {
+"position": Vector3(5, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_06",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_07": {
+"fields": {
+"position": Vector3(10, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_07",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_08": {
+"fields": {
+"position": Vector3(15, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_08",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_09": {
+"fields": {
+"position": Vector3(20, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_09",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"post_10": {
+"fields": {
+"position": Vector3(25, 0, 0),
+"scale": Vector3(2, 1, 2)
+},
+"id": "post_10",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+}
+},
+"deleted": {},
+"pins": {},
+"provider": "posts",
+"version": 1
+}
+
+[node name="Backdrop" type="Node3D" parent="." unique_id=2022458125]
+
+[node name="Overview" type="Camera3D" parent="Backdrop" unique_id=1747401984]
+transform = Transform3D(0.9716676, -0.086624816, 0.21990499, 0, 0.93041474, 0.3665083, -0.23635158, -0.35612425, 0.90405387, 18, 37, 74)
+projection = 1
+current = true
+size = 6.3
+
+[node name="Sun" type="DirectionalLight3D" parent="Backdrop" unique_id=322938004]
+transform = Transform3D(0.8480481, 0.4287137, -0.31147876, 0, 0.5877853, 0.809017, 0.52991927, -0.68608534, 0.49847022, 0, 0, 0)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 93.0
+
+[node name="Sky" type="WorldEnvironment" parent="Backdrop" unique_id=1652191363]
+environment = SubResource("Environment_kdu4o")
+
+[node name="Detail" type="MeshInstance3D" parent="Backdrop" unique_id=890485984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_qucvj")
+
+[node name="post_00" type="MeshInstance3D" parent="." unique_id=1554049619]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -25, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_00"
+
+[node name="post_01" type="MeshInstance3D" parent="." unique_id=244694523]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -20, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_01"
+
+[node name="post_02" type="MeshInstance3D" parent="." unique_id=1837070226]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -15, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_02"
+
+[node name="post_03" type="MeshInstance3D" parent="." unique_id=1986225132]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -10, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_03"
+
+[node name="post_04" type="MeshInstance3D" parent="." unique_id=893168994]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -5, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_04"
+
+[node name="post_05" type="MeshInstance3D" parent="." unique_id=1540589592]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_05"
+
+[node name="post_06" type="MeshInstance3D" parent="." unique_id=2020786331]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 5, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_06"
+
+[node name="post_07" type="MeshInstance3D" parent="." unique_id=2009170595]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 10, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_07"
+
+[node name="post_08" type="MeshInstance3D" parent="." unique_id=593653299]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 15, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_08"
+
+[node name="post_09" type="MeshInstance3D" parent="." unique_id=2071304534]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 20, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_09"
+
+[node name="post_10" type="MeshInstance3D" parent="." unique_id=151104076]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 25, 0, 0)
+mesh = ExtResource("1_nymwq")
+metadata/_smart_regeneration_id = "post_10"

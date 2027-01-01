@@ -1,0 +1,29 @@
+name: Verify addon
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  godot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.8
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          url=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+          archive=Godot_v4.8-stable_linux.x86_64.zip
+          curl -fsSL --retry 3 "$url/$archive" -o "$archive"
+          sha=3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+          echo "$sha  $archive" | sha512sum -c -
+          unzip -q "$archive"
+          echo "GODOT=$RUNNER_TEMP/${archive%.zip}" >> "$GITHUB_ENV"
+      - name: Test editor, package and clean install
+        run: bash tools/verify.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godot-smart-regeneration
+          path: dist/*
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+[gd_resource type="BoxMesh" format=3]
+
+[ext_resource type="Shader" path="res://examples/architecture.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Mat"]
+shader = ExtResource("1")
+shader_parameter/lamp = false
+
+[resource]
+material = SubResource("Mat")
+size = Vector3(1, 1, 1)
