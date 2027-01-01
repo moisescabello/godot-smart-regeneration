@@ -55,3 +55,7 @@ The marker is an empty node. Select it in the scene tree to inspect its position
 Only use trusted editor scripts. Keep a versioned copy of your scenes, especially when using custom references. Read the [provider contract and recovery guide](docs/providers.md) before integrating a generator.
 
 [Contributing and tests](CONTRIBUTING.md) · [Release notes](docs/release.md) · [MIT license](LICENSE)
+
+## Trademark notice
+
+Godot Smart Regeneration is an independent community project. It is not affiliated with or endorsed by the Godot Foundation. The GODOT® name is used under the [Godot Foundation’s permissive trademark license](https://godot.foundation/policies-and-procedures/trademark-policy/).
