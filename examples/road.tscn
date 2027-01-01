@@ -1,0 +1,544 @@
+[gd_scene format=3]
+
+[ext_resource type="BoxMesh" path="res://examples/lamp.tres" id="1_0hxjj"]
+[ext_resource type="BoxMesh" path="res://examples/asphalt.tres" id="2_oqnwd"]
+[ext_resource type="BoxMesh" path="res://examples/marker.tres" id="3_po8uf"]
+
+[sub_resource type="Environment" id="Environment_bsejv"]
+background_mode = 1
+background_color = Color(0.08235294, 0.15686275, 0.22352941, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6509804, 0.8039216, 0.90588236, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_56rse"]
+albedo_color = Color(0.23921569, 0.58431375, 0.5294118, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37mu3"]
+material = SubResource("StandardMaterial3D_56rse")
+size = Vector3(90, 2, 38)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceak7"]
+albedo_color = Color(0.14509805, 0.29803923, 0.34901962, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nvfh6"]
+material = SubResource("StandardMaterial3D_ceak7")
+size = Vector3(89, 1, 37)
+
+[node name="Road" type="Node3D" unique_id=2121701637]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0, 0)
+metadata/smart_provider = "res://examples/road.gd"
+metadata/_smart_regeneration_state = {
+"base": {
+"lamp_00": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_00",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_01": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_01",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_02": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_02",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_03": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_03",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_04": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_04",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_05": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_05",
+"mesh": "res://examples/marker.tres",
+"type": "MeshInstance3D"
+},
+"lamp_06": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_06",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_07": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_07",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_08": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_08",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_09": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_09",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"lamp_10": {
+"anchor": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0),
+"fields": {
+"position": Vector3(0, 0, 6),
+"scale": Vector3(0.7, 0.8, 0.7)
+},
+"id": "lamp_10",
+"mesh": "res://examples/lamp.tres",
+"type": "MeshInstance3D"
+},
+"tile_00": {
+"fields": {
+"position": Vector3(-40, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_00",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_01": {
+"fields": {
+"position": Vector3(-36, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_01",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_02": {
+"fields": {
+"position": Vector3(-32, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_02",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_03": {
+"fields": {
+"position": Vector3(-28, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_03",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_04": {
+"fields": {
+"position": Vector3(-24, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_04",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_05": {
+"fields": {
+"position": Vector3(-20, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_05",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_06": {
+"fields": {
+"position": Vector3(-16, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_06",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_07": {
+"fields": {
+"position": Vector3(-12, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_07",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_08": {
+"fields": {
+"position": Vector3(-8, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_08",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_09": {
+"fields": {
+"position": Vector3(-4, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_09",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_10": {
+"fields": {
+"position": Vector3(0, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_10",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_11": {
+"fields": {
+"position": Vector3(4, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_11",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_12": {
+"fields": {
+"position": Vector3(8, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_12",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_13": {
+"fields": {
+"position": Vector3(12, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_13",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_14": {
+"fields": {
+"position": Vector3(16, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_14",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_15": {
+"fields": {
+"position": Vector3(20, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_15",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_16": {
+"fields": {
+"position": Vector3(24, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_16",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_17": {
+"fields": {
+"position": Vector3(28, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_17",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_18": {
+"fields": {
+"position": Vector3(32, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_18",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_19": {
+"fields": {
+"position": Vector3(36, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_19",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+},
+"tile_20": {
+"fields": {
+"position": Vector3(40, 0, 0),
+"rotation_degrees": Vector3(0, 0, 0),
+"scale": Vector3(5.3, 0.22, 10)
+},
+"id": "tile_20",
+"mesh": "res://examples/asphalt.tres",
+"type": "MeshInstance3D"
+}
+},
+"deleted": {},
+&"offsets": {},
+"pins": {},
+"provider": "road",
+"version": 2
+}
+
+[node name="Backdrop" type="Node3D" parent="." unique_id=1653885699]
+
+[node name="Overview" type="Camera3D" parent="Backdrop" unique_id=858268040]
+transform = Transform3D(0.94634986, -0.22895898, 0.2280345, 0, 0.7056749, 0.7085358, -0.32314384, -0.67052275, 0.6678153, 28, 88, 82)
+projection = 1
+current = true
+size = 5.58
+
+[node name="Sun" type="DirectionalLight3D" parent="Backdrop" unique_id=701135929]
+transform = Transform3D(0.8480481, 0.4287137, -0.31147876, 0, 0.5877853, 0.809017, 0.52991927, -0.68608534, 0.49847022, 0, 0, 0)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 55.8
+
+[node name="Sky" type="WorldEnvironment" parent="Backdrop" unique_id=48134135]
+environment = SubResource("Environment_bsejv")
+
+[node name="Detail" type="MeshInstance3D" parent="Backdrop" unique_id=300523605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_37mu3")
+
+[node name="Detail2" type="MeshInstance3D" parent="Backdrop" unique_id=668449755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+mesh = SubResource("BoxMesh_nvfh6")
+
+[node name="lamp_00" type="MeshInstance3D" parent="." unique_id=632963738]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, -40, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_00"
+
+[node name="tile_00" type="MeshInstance3D" parent="." unique_id=252793143]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -40, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_00"
+
+[node name="tile_01" type="MeshInstance3D" parent="." unique_id=213228965]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -36, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_01"
+
+[node name="lamp_01" type="MeshInstance3D" parent="." unique_id=326697643]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, -32, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_01"
+
+[node name="tile_02" type="MeshInstance3D" parent="." unique_id=331657313]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -32, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_02"
+
+[node name="tile_03" type="MeshInstance3D" parent="." unique_id=1917387866]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -28, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_03"
+
+[node name="lamp_02" type="MeshInstance3D" parent="." unique_id=983534253]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, -24, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_02"
+
+[node name="tile_04" type="MeshInstance3D" parent="." unique_id=1333634728]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -24, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_04"
+
+[node name="tile_05" type="MeshInstance3D" parent="." unique_id=1699168607]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -20, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_05"
+
+[node name="lamp_03" type="MeshInstance3D" parent="." unique_id=724457718]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, -16, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_03"
+
+[node name="tile_06" type="MeshInstance3D" parent="." unique_id=1159130110]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -16, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_06"
+
+[node name="tile_07" type="MeshInstance3D" parent="." unique_id=1562439356]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -12, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_07"
+
+[node name="lamp_04" type="MeshInstance3D" parent="." unique_id=248281619]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, -8, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_04"
+
+[node name="tile_08" type="MeshInstance3D" parent="." unique_id=1486175193]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -8, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_08"
+
+[node name="tile_09" type="MeshInstance3D" parent="." unique_id=404550197]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, -4, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_09"
+
+[node name="lamp_05" type="MeshInstance3D" parent="." unique_id=506608790]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 0, 0, 6)
+mesh = ExtResource("3_po8uf")
+metadata/_smart_regeneration_id = "lamp_05"
+
+[node name="tile_10" type="MeshInstance3D" parent="." unique_id=1448782950]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 0, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_10"
+
+[node name="tile_11" type="MeshInstance3D" parent="." unique_id=1592772116]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 4, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_11"
+
+[node name="lamp_06" type="MeshInstance3D" parent="." unique_id=1276616036]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 8, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_06"
+
+[node name="tile_12" type="MeshInstance3D" parent="." unique_id=50922101]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 8, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_12"
+
+[node name="tile_13" type="MeshInstance3D" parent="." unique_id=1698863525]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 12, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_13"
+
+[node name="lamp_07" type="MeshInstance3D" parent="." unique_id=1537236462]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 16, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_07"
+
+[node name="tile_14" type="MeshInstance3D" parent="." unique_id=73765486]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 16, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_14"
+
+[node name="tile_15" type="MeshInstance3D" parent="." unique_id=1086552794]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 20, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_15"
+
+[node name="lamp_08" type="MeshInstance3D" parent="." unique_id=1527394638]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 24, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_08"
+
+[node name="tile_16" type="MeshInstance3D" parent="." unique_id=2129417906]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 24, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_16"
+
+[node name="tile_17" type="MeshInstance3D" parent="." unique_id=1507785521]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 28, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_17"
+
+[node name="lamp_09" type="MeshInstance3D" parent="." unique_id=1415797062]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 32, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_09"
+
+[node name="tile_18" type="MeshInstance3D" parent="." unique_id=686555546]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 32, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_18"
+
+[node name="tile_19" type="MeshInstance3D" parent="." unique_id=760341011]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 36, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_19"
+
+[node name="lamp_10" type="MeshInstance3D" parent="." unique_id=2091345821]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 40, 0, 6)
+mesh = ExtResource("1_0hxjj")
+metadata/_smart_regeneration_id = "lamp_10"
+
+[node name="tile_20" type="MeshInstance3D" parent="." unique_id=233862010]
+transform = Transform3D(5.3, 0, 0, 0, 0.22, 0, 0, 0, 10, 40, 0, 0)
+mesh = ExtResource("2_oqnwd")
+metadata/_smart_regeneration_id = "tile_20"

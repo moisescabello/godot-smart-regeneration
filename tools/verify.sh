@@ -22,7 +22,7 @@ run_checked() {
     run_checked 'EDITOR TESTS 0 failures' bash tools/test-editor.sh
 )
 python3 -B tools/package.py
-unzip -q dist/godot-smart-regeneration-v0.1.0.zip -d "$work/empty"
+unzip -q dist/godot-smart-regeneration-v0.2.0.zip -d "$work/empty"
 cat > "$work/empty/project.godot" <<'CFG'
 config_version=5
 [editor_plugins]
@@ -33,7 +33,7 @@ run_checked 'Godot Engine' "$GODOT" --headless --path "$work/empty" --editor --i
 run_checked 'INSTALL OK' "$GODOT" --headless --path "$work/empty" -s installed.gd
 cp -R examples "$work/runtime/"
 echo 'config_version=5' > "$work/runtime/project.godot"
-for demo in street posts; do
+for demo in street posts road; do
     run_checked 'Godot Engine' "$GODOT" --headless --path "$work/runtime" --quit-after 3 "res://examples/$demo.tscn"
 done
-echo 'Verified both scenes without the addon.'
+echo 'Verified all three scenes without the addon.'

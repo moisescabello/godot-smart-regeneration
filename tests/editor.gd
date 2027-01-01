@@ -16,6 +16,54 @@ func wait_frames(count: int) -> void:
 	for i in count:
 		await get_tree().process_frame
 
+func road_controls() -> void:
+	EditorInterface.open_scene_from_path("res://examples/road.tscn")
+	await wait_frames(20)
+	var scene := EditorInterface.get_edited_scene_root()
+	var plugin = get_tree().get_first_node_in_group("smart_regeneration_editor")
+	var ui = plugin.review
+	if not scene.has_node("lamp_05") or not ui.provider or ui.presets.get_item_text(1) != "Bend":
+		check(false, "load anchors provider")
+		return
+	plugin.dock.make_visible()
+	var lamp: Node3D = scene.get_node("lamp_05")
+	lamp.position.z += 2
+	var original := lamp.position
+	ui.presets.select(1)
+	ui.show_plan()
+	var item: TreeItem = ui.review.get_root().get_first_child()
+	check(item.get_metadata(1) == "offset", "panel shows an offset first")
+	var follow := item.get_next()
+	check(follow.get_metadata(1) == "follow", "panel shows destination")
+	var destination := follow.get_tooltip_text(4)
+	if OS.get_environment("SMART_SCREEN"):
+		await wait_frames(12)
+		RenderingServer.force_draw(false, 1.0 / 60.0)
+		var image := EditorInterface.get_base_control().get_viewport().get_texture().get_image()
+		image.get_region(Rect2i(ui.get_global_rect())).save_png(OS.get_environment("SMART_SCREEN") + ".anchor.png")
+	item.set_range(5, 1)
+	ui.resolve(item, 2)
+	check(follow.get_tooltip_text(4) != destination and lamp.position == original, "reset updates preview only")
+	item.set_range(5, 0)
+	ui.resolve(item, 0)
+	check(follow.get_tooltip_text(4) == destination, "restoring decision updates preview")
+	ui.apply_plan()
+	check(str(lamp.position) == destination, "apply follows preview")
+	var manager := EditorInterface.get_editor_undo_redo()
+	var history := manager.get_history_undo_redo(manager.get_object_history_id(scene))
+	history.undo()
+	check(lamp.position == original and scene.get_meta("_smart_regeneration_state").offsets.is_empty(), "undo anchor change")
+	history.redo()
+	check(str(lamp.position) == destination and scene.get_meta("_smart_regeneration_state").offsets.lamp_05 == Vector3(0,0,2), "redo anchor change")
+	ui.show_plan()
+	item = ui.review.get_root().get_first_child()
+	ui.resolve(item, 2)
+	check(not ui.apply_button.disabled, "axis reset enables apply")
+	ui.apply_plan()
+	check(is_equal_approx(lamp.position.length(), 6.0), "reset returns to six units")
+	history.undo()
+	check(str(lamp.position) == destination, "undo axis reset")
+
 func exercise() -> void:
 	await wait_frames(40)
 	var plugin = get_tree().get_first_node_in_group("smart_regeneration_editor")
@@ -49,7 +97,7 @@ func exercise() -> void:
 	ui.resolve(item, 1)
 	if OS.get_environment("SMART_SCREEN"):
 		await wait_frames(18)
-		await RenderingServer.frame_post_draw
+		RenderingServer.force_draw(false, 1.0 / 60.0)
 		var image := EditorInterface.get_base_control().get_viewport().get_texture().get_image()
 		image.get_region(Rect2i(ui.get_global_rect())).save_png(OS.get_environment("SMART_SCREEN"))
 		image.save_png(OS.get_environment("SMART_SCREEN") + ".full.png")
@@ -102,5 +150,6 @@ func exercise() -> void:
 	EditorInterface.set_plugin_enabled("smart_regeneration", true)
 	await wait_frames(6)
 	check(get_tree().get_nodes_in_group("smart_regeneration_editor").size() == 1, "one panel")
+	await road_controls()
 	print("EDITOR TESTS ", failed, " failures")
 	get_tree().quit(1 if failed else 0)

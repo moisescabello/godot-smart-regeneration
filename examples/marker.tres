@@ -1,0 +1,17 @@
+[gd_resource type="BoxMesh" format=3]
+
+[sub_resource type="Shader" id="Shader_Marker"]
+code = "shader_type spatial;
+render_mode unshaded;
+varying float height;
+void vertex() { VERTEX.y += 4.0; height = VERTEX.y; }
+void fragment() {
+	ALBEDO = height > 6.5 ? vec3(1.,.92,.59) : vec3(1.,.12,.025);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Marker"]
+shader = SubResource("Shader_Marker")
+
+[resource]
+material = SubResource("ShaderMaterial_Marker")
+size = Vector3(1.35, 8, 1.35)

@@ -8,6 +8,22 @@ Imagine a building that was 100 units high. You stretch it to 142. A new generat
 
 ![The Regenerate dock shows the previous height, the edit and the proposal side by side](docs/review.png)
 
+## New in 0.2.0 · Relative anchors
+
+Move a lamp two units away from a road. When the road bends, the lamp keeps those two extra units along the new roadside direction. Its rotation and scale are still independent.
+
+| Straight | Bend |
+| --- | --- |
+| ![Orange lamp offset on a straight road](docs/straight.png) | ![The same lamp follows the curve](docs/bend.png) |
+
+1. Open [road.tscn](examples/road.tscn) in Godot 4.8. The scene starts on **Straight**. Select the orange `lamp_05` and change **Transform → Position → Z** from **6** to **8**.
+2. Open **Regenerate**, choose **Bend** and click **Preview changes**. The **Offset** row shows the +2 local edit. **Follow** previews the resulting position in scene-root coordinates.
+3. Try **Reset axis** to see where the lamp would land without that edit. Choose **Keep offset** and **Apply**. Switch between presets, save, reopen or undo. The two-unit correction is applied once.
+
+![Offset decision and final root-space position](docs/anchors.png)
+
+See [the provider example](examples/road.gd) and [the coordinate contract](docs/providers.md#relative-anchors) to add this to your generator.
+
 ## Try it in the editor
 
 1. Open this repository's `project.godot` in [Godot 4.8](https://godotengine.org/download/archive/4.8-stable/). Check **Project → Project Settings → Plugins → Smart Regeneration**.
@@ -21,7 +37,7 @@ Try [posts.tscn](examples/posts.tscn) for a smaller example. Select **Wave** to 
 
 ## Install in another project
 
-Extract the release ZIP at the project root, or copy [addons/smart_regeneration](addons/smart_regeneration) into your project's `addons/` directory. Enable **Smart Regeneration** in **Project Settings → Plugins**. The ZIP contains only the plugin and license. The two examples live in the source repository.
+Extract the release ZIP at the project root, or copy [addons/smart_regeneration](addons/smart_regeneration) into your project's `addons/` directory. Enable **Smart Regeneration** in **Project Settings → Plugins**. The ZIP contains only the plugin and license. The three examples live in the source repository.
 
 Start with a saved scene with a local Node3D root. Save this script inside the project, open **Regenerate → Browse** and select it. Preview and apply **Near**, move the marker on X, then preview **Far**.
 
@@ -50,7 +66,7 @@ The marker is an empty node. Select it in the scene tree to inspect its position
 - **Strict** requires an explicit decision on every conflict. Otherwise manual edits win by default.
 - Preview reads the live scene. Apply checks it again and leaves saving to you. History travels with the scene as plain metadata.
 
-**Scope of v0.1.0** — one provider per scene, direct local Node3D and MeshInstance3D children. The provider returns a complete list each time. Omitting an ID requests retirement. The plugin does not edit inherited scenes, nested instances, mesh contents, materials or arbitrary scripts. Existing scene files work with the plugin disabled.
+**Scope of v0.2.0** — one provider per scene, direct local Node3D and MeshInstance3D children. The provider returns a complete list each time. Omitting an ID requests retirement. The plugin does not edit inherited scenes, nested instances, mesh contents, materials or arbitrary scripts. Existing scene files work with the plugin disabled.
 
 Only use trusted editor scripts. Keep a versioned copy of your scenes, especially when using custom references. Read the [provider contract and recovery guide](docs/providers.md) before integrating a generator.
 

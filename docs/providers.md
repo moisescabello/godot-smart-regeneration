@@ -11,11 +11,36 @@ Return a Dictionary with a stable string `provider` and an Array of `items`. Emi
 | `id` | Unique string that is also a valid initial node name. Keep it across revisions and preset changes. |
 | `type` | `Node3D` or `MeshInstance3D`. |
 | `mesh` | Required for MeshInstance3D only. Supply a local `res://` path to an existing Mesh resource. |
+| `anchor` | Optional rigid Transform3D from anchor space to scene-root space. Requires a position field. |
 | `fields` | Dictionary of owned properties. Use finite Vector3 values for `position`, `rotation_degrees` or strictly positive `scale`. Use a bool for `visible`. |
 
 For a given ID, keep its type, mesh path and field set stable. Give a genuinely new object a new ID. The generator controls local coordinates. Changing the parent transform affects every child normally. Prefer canonical Euler angles that round-trip through Godot's transform serialization. The comparison uses floating point tolerances. It does not resolve equivalent Euler representations or shear.
 
 The example [street generator](../examples/street.gd) uses the Y and Z scale components for height and depth. Its shader places the box base on the pavement. That convention belongs to the example.
+
+## Relative anchors
+
+Each anchored item describes a moving coordinate frame and a position in that frame. A generator can sample a road, floor, wall or another procedural reference. The plugin needs only the resolved transform for this generation. The anchor is data, with no dependency on another node or on generation order.
+
+```gdscript
+# In propose(), compute the frame in scene-root coordinates.
+var frame := Transform3D(Basis(Vector3.UP, deg_to_rad(30.0)), Vector3(10, 0, 0))
+var lamp := {
+    "id": "lamp_05",
+    "type": "Node3D",
+    "anchor": frame,
+    "fields": {"position": Vector3(0, 0, 6)}
+}
+return {"provider": "roadside", "items": [lamp]}
+```
+
+The generated position is `anchor * fields.position`. When the artist moves the node, the plugin converts the difference from the previous generated position into the previous anchor's axes. It stores that local offset separately from the provider's proposal. When the anchor turns or moves, the new position is `new_anchor * (new_local_position + offset)`. If the artist has not moved the node again, the saved offset is reused to avoid cumulative drift.
+
+- Use a finite, right-handed, orthonormal basis. Scaling, reflection and shear are rejected. For translation alone, use `Basis.IDENTITY`.
+- Anchor axes affect position only. The node stays under the scene root. Manual rotation, scale and visibility follow the normal merge rules. Changing the generator's local position carries the edit along with it. **Strict** still checks conflicts in the other fields.
+- **Offset** rows show the saved and current edit per local axis. The generator's own offset is zero. **Follow** shows the final position after choices in root coordinates. Hover for full values. To clear a single offset component in code pass `"generated"` for its row key. The default keeps it.
+- Keep the coordinate convention stable for a given ID. If an item changes between anchored and ordinary position, assign a new ID. If an anchor goes away, omit the item in the next complete proposal. Standard retirement and manual deletion rules apply. Restoring a deleted item starts with the new generated position.
+- Existing providers without anchors retain schema 1. Scenes with anchors use schema 2 with an additional `offsets` dictionary keyed by item ID. Use 0.2.0 or later to regenerate these scenes. They can still run without the addon.
 
 ## Integrating another editor tool
 
@@ -41,6 +66,8 @@ The third argument supplies the editor undo history. Omitting it is intended for
 
 | Row | Meaning |
 | --- | --- |
+| Offset | Keep a local edit or reset a single anchor axis. |
+| Follow | Preview the resulting position relative to the scene root. |
 | Update | The field was untouched. The new proposal wins. |
 | Manual | Keep the local edit, or choose Generated to reset it. |
 | Conflict | Both sides changed the same component differently. Strict mode blocks unresolved conflicts. |
@@ -49,7 +76,7 @@ The third argument supplies the editor undo history. Omitting it is intended for
 | Remove | The provider retired an untouched child. |
 | Keep as local | The provider retired a customized or referenced child. Its tracking ID is removed. |
 
-The root's `_smart_regeneration_state` stores schema version 1, provider ID, the previous proposal, protected paths and remembered deletions. The child marker is `_smart_regeneration_id`. If an artist changes a value to 150 and the next proposal also happens to be 150, the plugin remembers the edit. A later proposal of 200 still requires a decision. A field that was never different from its previous proposal cannot be inferred as a deliberate edit.
+The root's `_smart_regeneration_state` stores the schema version, provider ID, the previous proposal, protected paths and remembered deletions. The child marker is `_smart_regeneration_id`. If an artist changes a value to 150 and the next proposal also happens to be 150, the plugin remembers the edit. A later proposal of 200 still requires a decision. A field that was never different from its previous proposal cannot be inferred as a deliberate edit.
 
 ## Recovery and limits
 

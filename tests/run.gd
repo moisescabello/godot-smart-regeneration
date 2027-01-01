@@ -25,6 +25,8 @@ func _init() -> void:
 func run() -> void:
 	core()
 	scene_cycle()
+	anchors()
+	anchor_retirement()
 	safety()
 	retirement()
 	protection()
@@ -92,6 +94,83 @@ func scene_cycle() -> void:
 	scene.free()
 	scene = load("res://examples/posts.tscn").instantiate()
 	check(API.apply(API.plan(scene, Posts.new().propose("Wave"))) == "" and scene.get_node("post_00").scale.y == 2.5, "second provider")
+	scene.free()
+
+func anchors() -> void:
+	var road := preload("../examples/road.gd").new()
+	var straight := road.propose("Straight")
+	var bend := road.propose("Bend")
+	var scene: Node3D = load("res://examples/road.tscn").instantiate()
+	check(API.plan(scene, straight).ops.is_empty(), "anchor demo starts clean")
+	var lamp := scene.get_node("lamp_05") as Node3D
+	lamp.position += Vector3(0, 1, 2)
+	lamp.name = "HandEdited"
+	var before := Nodes.fingerprint(scene)
+	var plan := API.plan(scene, bend)
+	check(plan.rows.filter(func(r): return r.kind == "offset").size() == 2, "independent offset axes")
+	check(Nodes.fingerprint(scene) == before, "preview leaves offsets untouched")
+	check(API.apply(plan, {}, null, true) == "", "strict accepts relative edits")
+	var frame: Transform3D = bend.items.filter(func(i): return i.id == "lamp_05")[0].anchor
+	check(lamp.position.is_equal_approx(frame * Vector3(0, 1, 8)), "offset turns with road")
+	scene = reopen(scene)
+	lamp = scene.get_node("HandEdited")
+	check(API.plan(scene, bend).ops.is_empty(), "same preset after reload")
+	var stable := true
+	for i in 40:
+		var proposal := straight if i % 2 == 0 else bend
+		stable = stable and API.apply(API.plan(scene, proposal)) == ""
+	check(stable and lamp.position.is_equal_approx(frame * Vector3(0, 1, 8)), "no drift after 40 switches")
+	lamp.position += frame.basis.x * 2
+	var reset := {Merge.token(["lamp_05","offset","z"]):"generated"}
+	check(API.apply(API.plan(scene, straight), reset) == "", "release one local axis")
+	check(lamp.position.is_equal_approx(Vector3(2, 1, 6)), "unreleased axes survive")
+	check(API.plan(scene, straight).ops.is_empty(), "axis reset stable")
+	var modified := straight.duplicate(true)
+	var spec: Dictionary = modified.items.filter(func(i): return i.id == "lamp_05")[0]
+	spec.anchor.origin = Vector3(10, 4, -7)
+	spec.fields.position.z += 3
+	spec.fields.scale.y += 1
+	lamp.scale.y += 2
+	plan = API.plan(scene, modified)
+	check(API.apply(plan, {}, null, true) != "", "ordinary conflicts still strict")
+	check(API.apply(plan) == "" and lamp.position.is_equal_approx(Vector3(12, 5, 2)), "translate and regenerate local target")
+	check(is_equal_approx(lamp.scale.y, 2.8), "scale remains manual")
+	var saved_frame: Transform3D = spec.anchor
+	before = Nodes.fingerprint(scene)
+	for bad in [null, 25, Transform3D(Basis.FLIP_X, Vector3.ZERO),
+			Transform3D(Basis.IDENTITY.scaled(Vector3(0, 1, 1)), Vector3.ZERO),
+			Transform3D(Basis.IDENTITY, Vector3.INF)]:
+		spec.anchor = bad
+		check(API.plan(scene, modified).has("error"), "invalid frame")
+	spec.erase("anchor")
+	check(API.plan(scene, modified).has("error"), "reject ambiguous space change")
+	spec.anchor = saved_frame
+	spec.fields.erase("position")
+	check(API.plan(scene, modified).has("error"), "missing anchor position")
+	check(Nodes.fingerprint(scene) == before, "invalid frames leave history intact")
+	lamp.free()
+	check(API.apply(API.plan(scene, bend)) == "" and not scene.has_node("lamp_05"), "deleted lamp stays gone")
+	check(API.apply(API.plan(scene, bend), {Merge.token(["lamp_05"]):"generated"}) == "", "restore deleted lamp")
+	check(scene.get_node("lamp_05").position.is_equal_approx(frame * Vector3(0,0,6)), "restored lamp starts clean")
+	scene.free()
+
+func anchor_retirement() -> void:
+	var scene := Node3D.new()
+	var proposal := sample(3)
+	check(API.apply(API.plan(scene, proposal)) == "", "legacy baseline")
+	check(scene.get_meta(Nodes.STATE).version == 1, "preserve v1 metadata")
+	for i in 2:
+		proposal.items.append({"id": "extra_%d" % i, "type": "Node3D",
+			"anchor": Transform3D(Basis.IDENTITY, Vector3(3, 0, 7)),
+			"fields": {"position": Vector3.RIGHT}})
+	check(API.apply(API.plan(scene, proposal)) == "", "add anchors to legacy scene")
+	var edited := scene.get_node("extra_0") as Node3D
+	edited.position.x += 3
+	check(API.apply(API.plan(scene, proposal)) == "", "remember stationary edit")
+	check(scene.get_meta(Nodes.STATE).offsets.extra_0 == Vector3(3,0,0), "stored independently")
+	check(API.apply(API.plan(scene, sample(3))) == "", "retire both anchors")
+	check(not scene.has_node("extra_1") and edited.position == Vector3(7,0,7) and not edited.has_meta(Nodes.ID), "detach modified only")
+	check(scene.get_meta(Nodes.STATE).version == 1 and not scene.get_meta(Nodes.STATE).has("offsets"), "drop unused anchor metadata")
 	scene.free()
 
 func sample(count: int) -> Dictionary:

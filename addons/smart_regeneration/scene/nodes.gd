@@ -1,6 +1,7 @@
 @tool
 extends RefCounted
 
+const Anchor = preload("../core/anchor.gd")
 const Merge = preload("../core/merge.gd")
 const ID := &"_smart_regeneration_id"
 const STATE := &"_smart_regeneration_state"
@@ -10,7 +11,7 @@ static func validate(item: Dictionary) -> String:
 	if not item.get("id") is String or item.id.is_empty() or String(item.id).validate_node_name() != item.id or item.id.begins_with("@"):
 		return "Use a stable ID that is a valid Godot node name."
 	for key in item:
-		if key not in ["type", "fields", "id", "mesh"]:
+		if key not in ["type", "fields", "id", "mesh", "anchor"]:
 			return "Unexpected item key: " + str(key)
 	if item.get("type") not in ["Node3D", "MeshInstance3D"]:
 		return "Unsupported node type for " + item.id
@@ -30,6 +31,8 @@ static func validate(item: Dictionary) -> String:
 			return "Expected a finite Vector3 for %s / %s" % [item.id, key]
 		if key == "scale" and minf(v.x, minf(v.y, v.z)) <= 0.0:
 			return "Use positive scale on " + item.id
+	if item.has("anchor") and not Anchor.valid(item):
+		return "Expected position and a rigid, right-handed Transform3D anchor for " + item.id
 	return ""
 
 static func create(item: Dictionary) -> Node3D:
@@ -39,7 +42,7 @@ static func create(item: Dictionary) -> Node3D:
 	node.name = item.id
 	node.set_meta(ID, item.id)
 	for field in item.fields:
-		node.set(field, item.fields[field])
+		node.set(field, Anchor.placed(item) if field == "position" and item.has("anchor") else item.fields[field])
 	return node
 
 static func fields(node: Node3D, spec: Dictionary) -> Dictionary:

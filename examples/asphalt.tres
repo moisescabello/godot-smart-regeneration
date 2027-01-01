@@ -1,0 +1,19 @@
+[gd_resource type="BoxMesh" format=3]
+
+[sub_resource type="Shader" id="Shader_Paint"]
+code = "shader_type spatial;
+varying vec3 local;
+void vertex() { local = VERTEX; }
+void fragment() {
+	vec3 asphalt = vec3(.022, .047, .08);
+	float z = abs(local.z);
+	bool line = z > .423 && z < .447;
+	bool stripe = z < .016 && abs(local.x) < .20;
+	ALBEDO = line ? vec3(.62,.85,.85) : (stripe ? vec3(1.,.63,.18) : asphalt);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Road"]
+shader = SubResource("Shader_Paint")
+
+[resource]
+material = SubResource("ShaderMaterial_Road")

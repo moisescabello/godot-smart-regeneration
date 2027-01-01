@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Rebuild only the two bundled example scenes in a disposable checkout.
+# Rebuild only the bundled example scenes in a disposable checkout.
 const API = preload("../addons/smart_regeneration/scene/regeneration.gd")
 
 func attach(scene: Node3D, parent: Node, child: Node, label: String) -> void:
@@ -19,11 +19,13 @@ func box(scene: Node3D, parent: Node, pos: Vector3, size: Vector3, tint: String)
 	body.position = pos
 	attach(scene, parent, body, "Detail")
 
-func build(street: bool) -> void:
-	var id := "street" if street else "posts"
+func build(id: String) -> void:
+	var street := id == "street"
 	var scene := Node3D.new()
 	scene.name = id.capitalize()
 	var factor := 0.035 if street else 0.15
+	if id == "road":
+		factor = 0.09
 	scene.scale = Vector3.ONE * factor
 	var path := "res://examples/" + id + ".gd"
 	scene.set_meta("smart_provider", path)
@@ -33,9 +35,14 @@ func build(street: bool) -> void:
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = (242 if street else 42) * factor
+	if id == "road":
+		camera.size = 62 * factor
 	camera.current = true
 	var center := Vector3.UP * (34 if street else 7)
 	camera.position = center + (Vector3(144, 182, 306) if street else Vector3(18, 30, 74))
+	if id == "road":
+		center = Vector3.UP
+		camera.position = Vector3(28, 88, 82)
 	camera.transform = camera.transform.looking_at(center)
 	attach(scene, stage, camera, "Overview")
 	var sun := DirectionalLight3D.new()
@@ -66,6 +73,9 @@ func build(street: bool) -> void:
 		for z in [-29,29]:
 			for x in range(-90,94,12):
 				box(scene, stage, Vector3(x,-0.6,z), Vector3(6,0.1,0.65), "ffd59c")
+	elif id == "road":
+		box(scene, stage, Vector3(0,-1,0), Vector3(90,2,38), "3d9587")
+		box(scene, stage, Vector3(0,-2.5,0), Vector3(89,1,37), "254c59")
 	else:
 		box(scene, stage, Vector3(0,-1,0), Vector3(58,2,10), "94bdb9")
 	stage.set_display_folded(true)
@@ -81,6 +91,6 @@ func build(street: bool) -> void:
 	scene.free()
 
 func _init() -> void:
-	build(true)
-	build(false)
+	for id in ["street", "posts", "road"]:
+		build(id)
 	quit()

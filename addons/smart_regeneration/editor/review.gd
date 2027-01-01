@@ -5,7 +5,7 @@ const EngineAPI = preload("../scene/regeneration.gd")
 const ACCENT := Color("71dcc1")
 const WARN := Color("ffc47a")
 const LABELS := {"add": "Add", "update": "Update", "remove": "Remove", "manual": "Manual",
-	"conflict": "Conflict", "deleted": "Deleted", "detach": "Keep as local"}
+	"conflict": "Conflict", "deleted": "Deleted", "detach": "Keep as local", "offset": "Offset", "follow": "Follow"}
 var source: LineEdit
 var presets: OptionButton
 var review: Tree
@@ -136,45 +136,62 @@ func show_plan() -> void:
 	var count := 0
 	var manual := 0
 	# Put decisions above mechanical changes in large previews.
-	for group in [["conflict"], ["manual", "deleted", "detach"], ["update", "add", "remove"]]:
+	var edited := {}
+	for row in preview.rows:
+		if row.kind == "offset":
+			edited[row.path[0]] = true
+	for group in [["conflict"], ["offset", "adjusted", "manual", "deleted", "detach"], ["follow", "update", "add", "remove"]]:
 		for row in preview.rows:
-			if row.kind not in group:
+			var kind: String = "adjusted" if row.kind == "follow" and edited.has(row.path[0]) else row.kind
+			if kind not in group:
 				continue
 			_render(parent, row)
 			if row.kind == "conflict":
 				count += 1
-			elif row.kind in ["manual", "deleted", "detach"]:
+			elif row.kind in ["offset", "manual", "deleted", "detach"]:
 				manual += 1
 	status.text = "Conflicts %d   ·   Preserved %d   ·   Other changes %d" % [count, manual, preview.rows.size() - manual - count]
 	if preview.ops.is_empty():
-		status.text = "Up to date. Choose Generated to reset a manual field." if manual else "Up to date."
+		status.text = "Up to date. Use Decision to reset individual edits." if manual else "Up to date."
 	apply_button.disabled = preview.ops.is_empty()
+
+func display_value(value: Variant) -> String:
+	if value is Vector3:
+		return "(%s, %s, %s)" % [String.num(value.x, 2), String.num(value.y, 2), String.num(value.z, 2)]
+	if value is float:
+		return String.num(value, 4)
+	return "—" if value == null else str(value)
 
 func _render(parent: TreeItem, row: Dictionary) -> void:
 	var item := review.create_item(parent)
 	item.set_metadata(0, row.key)
+	item.set_metadata(1, row.kind)
 	item.set_text(0, " / ".join(row.path))
 	item.set_text(1, LABELS[row.kind])
 	item.set_custom_color(1, WARN if row.kind in ["conflict", "remove"] else ACCENT)
 	var values := [row.base, row.current, row.proposed]
 	for i in values.size():
 		var v = values[i]
-		var label := "—" if v == null else str(v)
+		var label := display_value(v)
 		item.set_text(i + 2, label)
-		item.set_tooltip_text(i + 2, label)
-	if row.kind in ["manual", "deleted", "conflict"]:
+		item.set_tooltip_text(i + 2, str(v) if v != null else label)
+	if row.kind in ["offset", "manual", "deleted", "conflict"]:
 		item.set_cell_mode(5, TreeItem.CELL_MODE_RANGE)
-		item.set_text(5, "Keep by default,Keep manual,Generated")
+		item.set_text(5, "Keep offset,Reset axis" if row.kind == "offset" else "Keep by default,Keep manual,Generated")
 		item.set_editable(5, true)
 		item.set_range(5, 0)
-		item.set_tooltip_text(5, "Generated restores this property or deleted node.")
+		if row.kind == "offset":
+			item.set_tooltip_text(5, "Offset in the anchor frame. Reset just this axis to zero.")
+		else:
+			item.set_tooltip_text(5, "Generated restores this property or deleted node.")
 	else:
 		item.set_text(5, "Automatic")
 
 func _choice() -> void:
 	var item := review.get_edited()
 	if item and review.get_edited_column() == 5:
-		resolve(item, int(item.get_range(5)))
+		var index := int(item.get_range(5))
+		resolve(item, 2 if item.get_metadata(1) == "offset" and index == 1 else index)
 
 func resolve(item: TreeItem, index: int) -> void:
 	var key = item.get_metadata(0)
@@ -182,9 +199,31 @@ func resolve(item: TreeItem, index: int) -> void:
 		choices.erase(key)
 	else:
 		choices[key] = "manual" if index == 1 else "generated"
+	if item.get_metadata(1) == "offset":
+		_refresh_positions()
 	apply_button.disabled = preview.ops.is_empty() and not choices.values().has("generated")
 	status.add_theme_color_override("font_color", ACCENT)
 	status.text = "Decisions %d   ·   Review changes before applying." % choices.size()
+
+func _refresh_positions() -> void:
+	var offsets := {}
+	for row in preview.rows:
+		if row.kind == "offset" and choices.get(row.key) != "generated":
+			var id: String = row.path[0]
+			var delta: Vector3 = offsets.get(id, Vector3.ZERO)
+			delta[EngineAPI.Anchor.AXES.find(row.path[2])] = row.current
+			offsets[id] = delta
+	var items := {}
+	for spec in preview.proposal.items:
+		items[spec.id] = spec
+	var item := review.get_root().get_first_child()
+	while item:
+		if item.get_metadata(1) == "follow":
+			var id: String = JSON.parse_string(item.get_metadata(0))[0]
+			var target := EngineAPI.Anchor.placed(items[id], offsets.get(id, Vector3.ZERO))
+			item.set_text(4, display_value(target))
+			item.set_tooltip_text(4, str(target))
+		item = item.get_next()
 
 func apply_plan() -> void:
 	if preview.is_empty() or preview.root != EditorInterface.get_edited_scene_root():

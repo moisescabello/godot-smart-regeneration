@@ -4,7 +4,8 @@ extends RefCounted
 const Nodes = preload("nodes.gd")
 const Merge = preload("../core/merge.gd")
 const Transaction = preload("transaction.gd")
-const SCHEMA := 1
+const Anchor = preload("../core/anchor.gd")
+const SCHEMA := 2
 
 ## Returns a read-only preview by convention. No nodes are added during planning.
 static func plan(root: Node, proposal: Dictionary) -> Dictionary:
@@ -35,7 +36,7 @@ static func apply(preview: Dictionary, choices: Dictionary = {}, history: Varian
 		return "The scene changed. Preview again."
 	var allowed := {}
 	for row in preview.rows:
-		if row.kind in ["manual", "conflict", "deleted"]:
+		if row.kind in ["manual", "conflict", "deleted", "offset"]:
 			allowed[row.key] = true
 		if strict and row.kind == "conflict" and not choices.has(row.key):
 			return "Resolve every conflict before applying."
@@ -58,9 +59,9 @@ static func _build(root: Node, proposal: Dictionary, choices: Dictionary) -> Dic
 	if not provider is String or provider.is_empty() or not proposal.get("items") is Array:
 		return {"error": "Expected a provider ID and an items array."}
 	var initial := not root.has_meta(Nodes.STATE)
-	var blank := {"version": SCHEMA, "provider": provider, "base": {}, "pins": {}, "deleted": {}}
+	var blank := {"version": 1, "provider": provider, "base": {}, "pins": {}, "deleted": {}}
 	var old = root.get_meta(Nodes.STATE, blank)
-	if not old is Dictionary or old.get("version") != SCHEMA or old.get("provider") != provider:
+	if not old is Dictionary or old.get("version") not in [1, SCHEMA] or old.get("provider") != provider:
 		return {"error": "Incompatible history or provider. Use the original generator."}
 	for key in ["base", "pins", "deleted"]:
 		if not old.get(key) is Dictionary:
@@ -69,6 +70,14 @@ static func _build(root: Node, proposal: Dictionary, choices: Dictionary) -> Dic
 		var spec = old.base[id]
 		if not spec is Dictionary or not Nodes.validate(spec).is_empty() or spec.id != id:
 			return {"error": "Invalid baseline for " + str(id)}
+		if old.version == 1 and spec.has("anchor"):
+			return {"error": "Invalid anchor history."}
+	var remembered = old.get("offsets", {})
+	if not remembered is Dictionary or (old.version == 1 and old.has("offsets")):
+		return {"error": "Invalid offset history."}
+	for id in remembered:
+		if not old.base.has(id) or not old.base[id].has("anchor") or not remembered[id] is Vector3 or not remembered[id].is_finite():
+			return {"error": "Invalid offset history for " + str(id)}
 	for key in old.pins:
 		if not key is String or not JSON.parse_string(key) is Array or old.pins[key] != true:
 			return {"error": "Invalid protection record."}
@@ -83,6 +92,8 @@ static func _build(root: Node, proposal: Dictionary, choices: Dictionary) -> Dic
 			return {"error": "Duplicate proposal ID: " + item.id}
 		if old.base.has(item.id):
 			var prev: Dictionary = old.base[item.id]
+			if prev.has("anchor") != item.has("anchor"):
+				return {"error": "Changing coordinate space requires a new ID: " + item.id}
 			if prev.type != item.type or prev.get("mesh") != item.get("mesh") or not _same_keys(prev.fields, item.fields):
 				return {"error": "Changing type, mesh or field set requires a new ID: " + item.id}
 		incoming[item.id] = item.duplicate(true)
@@ -102,6 +113,7 @@ static func _build(root: Node, proposal: Dictionary, choices: Dictionary) -> Dic
 			return {"error": "Incompatible node type: " + id}
 		live[id] = node
 
+	var offsets := {}
 	var ops := []
 	var merge := Merge.new()
 	merge.pins = old.pins.duplicate(true)
@@ -119,7 +131,7 @@ static func _build(root: Node, proposal: Dictionary, choices: Dictionary) -> Dic
 		if not live.has(id):
 			continue
 		var node: Node3D = live[id]
-		if not protected and not references.has("uncertain") and not references.has(node) and Nodes.clean(node, old.base[id]):
+		if not protected and not remembered.has(id) and not references.has("uncertain") and not references.has(node) and Nodes.clean(node, old.base[id]):
 			ops.append({"action": "remove", "node": node})
 			merge.record([id], "remove", id, node.name, null)
 		else:
@@ -143,14 +155,22 @@ static func _build(root: Node, proposal: Dictionary, choices: Dictionary) -> Dic
 		var current := Nodes.fields(node, spec)
 		if current.has("scale") and current.scale[current.scale.min_axis_index()] <= 0.0:
 			return {"error": "Reset negative or zero scale on " + id}
-		var merged: Dictionary = merge.value([id], old.base[id].fields, current, spec.fields)
+		var merged: Dictionary
+		if spec.has("anchor"):
+			merged = Anchor.fields(old.base[id], spec, current, remembered.get(id, Vector3.ZERO), offsets, merge)
+		else:
+			merged = merge.value([id], old.base[id].fields, current, spec.fields)
 		for field in merged:
 			if not Merge.same(merged[field], current[field]):
 				ops.append(_change("set", node, field, current[field], merged[field]))
 	if not merge.error.is_empty():
 		return {"error": merge.error}
-	var state := {"version": SCHEMA, "provider": provider, "base": incoming,
+	var state := {"version": 1, "provider": provider, "base": incoming,
 		"pins": merge.pins, "deleted": deleted}
+	# Preserve the original storage format for projects that do not use anchors.
+	if incoming.values().any(func(item): return item.has("anchor")):
+		state.version = SCHEMA
+		state.offsets = offsets
 	if initial or not Merge.same(old, state):
 		ops.append(_change("meta", root, Nodes.STATE, null if initial else old, state))
 	return {"rows": merge.rows, "ops": ops}

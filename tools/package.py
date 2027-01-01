@@ -5,7 +5,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ADDON = ROOT / "addons/smart_regeneration"
-FILES = ["LICENSE", "plugin.cfg", "plugin.gd", "core/merge.gd", "editor/review.gd",
+FILES = ["LICENSE", "plugin.cfg", "plugin.gd", "core/merge.gd", "core/anchor.gd", "editor/review.gd",
          "scene/nodes.gd", "scene/regeneration.gd", "scene/transaction.gd"]
 FILES += [path + ".uid" for path in FILES if path.endswith(".gd")]
 
@@ -13,9 +13,9 @@ FILES += [path + ".uid" for path in FILES if path.endswith(".gd")]
 def build():
     if (ROOT / "LICENSE").read_bytes() != (ADDON / "LICENSE").read_bytes():
         raise ValueError("License copies differ")
-    if 'version="0.1.0"' not in (ADDON / "plugin.cfg").read_text():
+    if 'version="0.2.0"' not in (ADDON / "plugin.cfg").read_text():
         raise ValueError("Check release version")
-    output = ROOT / "dist/godot-smart-regeneration-v0.1.0.zip"
+    output = ROOT / "dist/godot-smart-regeneration-v0.2.0.zip"
     output.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(output, "w") as archive:
         for name in sorted(FILES):
